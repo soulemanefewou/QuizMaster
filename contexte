@@ -1,0 +1,43 @@
+Présentation du Projet
+QuizMaster est une application web fullstack de quiz en ligne axée sur l'apprentissage, la compétition et la gamification. L'objectif est d'offrir une expérience utilisateur interactive, sécurisée et engageante.
+
+🏗️ Architecture et Technologies
+Frontend : Angular, déployé sur Vercel.
+
+Backend : Django & Django REST Framework (DRF), hébergé sur Render.
+
+Base de données : SQLite en développement local, PostgreSQL en production (sur Render) grâce à l'ORM Django qui facilite la migration.
+
+Temps réel : Django Channels, Redis (sur Render) et WebSockets pour les notifications instantanées.
+
+👥 Gestion des Utilisateurs et Rôles
+L'accès se fait par authentification sécurisée via adresse e-mail et mot de passe. Trois rôles sont définis :
+
+Utilisateur : Participe aux quiz, consulte son profil (historique, badges, statistiques, classement général).
+
+Administrateur : Gère les quiz et la plateforme via une interface Angular dédiée.
+
+Super Administrateur : Accède à l'interface technique standard de Django pour la maintenance.
+
+📝 Fonctionnalités Principales
+1. Gestion et Déroulement des Quiz
+Création : Importation de quiz par les administrateurs via des fichiers JSON (titre, questions, réponses, explications). Statuts possibles : brouillon, publié, archivé.
+
+Passage du quiz : Chronométrage automatique, affichage interactif et mélange aléatoire des questions/réponses pour limiter la triche.
+
+Sécurité : Calcul des scores et validation du temps effectués exclusivement côté serveur (API/Backend).
+
+Résultats : Page détaillée à la fin du quiz (score, temps, classement) accompagnée d'une correction pédagogique complète.
+
+2. Gamification et Compétition
+Systèmes de classements multiples : Par quiz (score puis temps), global, hebdomadaire et monthly.
+
+Système de badges : Récompenses selon la progression (1er quiz, cumul de bonnes réponses, consécutivité des connexions). Un "Catalogue des Badges" affiche la progression (en couleur si débloqué, grisé si verrouillé).
+
+3. Notifications en Temps Réel
+Système instantané pour alerter l'utilisateur en cas de : nouveau quiz publié, perte d'une place au classement, badge débloqué ou annonce administrative.
+
+4. Sécurité et Administration
+Sécurité : Mots de passe hachés par Django, authentification par Jetons JWT, limitation des tentatives par quiz et détection de triche.
+
+Dashboard Admin (Angular) : Interface moderne pour suivre les indicateurs de performance, gérer les utilisateurs, attribuer des badges et envoyer des notifications globales.
